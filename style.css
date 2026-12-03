@@ -59,9 +59,6 @@ nav a:hover, nav a[aria-current] { color: #fff; text-decoration: underline; text
 .introduction p { max-width: 65ch; margin-top: .65rem; font-size: 1.075rem; line-height: 1.66; }
 .introduction .job-market { margin-top: 1.25rem; padding: .85rem 1rem; background: var(--wash); border-inline-start: 2px solid var(--link); font-size: 1rem; }
 .home-details { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; margin-top: 2rem; padding-top: 1.55rem; border-top: 1px solid var(--line); }
-.name-note { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font: 1rem/1.65 var(--serif); }
-.name-note > span { display: block; }
-.name-note > span + span { margin-top: .2rem; }
 .home-details h2 { margin-bottom: .85rem; font-size: clamp(1.48rem, 2.4vw, 1.85rem); }
 .interests ul { color: var(--ink); padding-inline-start: 1.15rem; }
 .interests li { padding-left: .1rem; margin-block: .4rem; }
@@ -101,10 +98,18 @@ details p { max-width: 76ch; margin-top: .2rem; }
 .award { margin-top: 1.55rem; color: var(--muted); font-style: italic; }
 .personal p + p { margin-top: .65rem; }
 
-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding-block: 1rem; min-height: 66px; color: var(--muted); border-top: 1px solid var(--line); }
-footer > span { font: 1.06rem/1.5 var(--serif); }
-footer [lang] { margin-left: .35rem; font-size: .9rem; }
-footer a { font-size: .93rem; }
+footer { background: var(--heading); color: #f0d483; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; min-height: 76px; padding-block: .9rem; }
+footer .name-note { min-width: 0; font-size: .9rem; font-weight: 300; line-height: 1.6; }
+.name-note > span { display: block; }
+.name-note > :lang(en) { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; }
+.name-note > :lang(zh) { margin-top: .12rem; font-family: "Kaiti SC", KaiTi, STKaiti, "Songti SC", serif; letter-spacing: .045em; }
+footer a { color: #d7e4f6; font-size: .93rem; overflow-wrap: anywhere; }
+footer a:hover { color: #fff; }
+footer :focus-visible { outline-color: #b7d7ff; }
+@media (max-width: 640px) {
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
 
 
 .affiliation > .school-line { display: flex; align-items: flex-start; gap: .45rem; margin-top: .32rem; }
@@ -173,5 +178,6 @@ footer a { font-size: .93rem; }
   .home-details { gap: 1rem; margin-top: .75rem; padding-top: .75rem; }
   .degree, .paper, .manuscript, .course { break-inside: avoid; }
   .section-page > :is(h1,h2), h3, h4 { break-after: avoid; }
-  footer { margin-top: 1rem; }
+  footer { margin-top: 1rem; border-top: 1px solid #bbb; background: white; color: #242424; break-inside: avoid; }
+  footer a { color: #242424; }
 }
